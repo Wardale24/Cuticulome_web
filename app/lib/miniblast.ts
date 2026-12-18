@@ -171,7 +171,7 @@ function loadMiniBlastProteins() {
         CASE
           WHEN EXISTS (
             SELECT 1
-            FROM entries e
+            FROM function_defined_entries e
             WHERE e.protein_id = p.id
           ) THEN 1
           ELSE 0

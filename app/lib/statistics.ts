@@ -174,7 +174,7 @@ export function getDatabaseStatistics(): DatabaseStatistics {
 
   const functionDefinedProteins = getCount(`
     SELECT COUNT(DISTINCT protein_id) AS count
-    FROM entries
+    FROM function_defined_entries
   `);
 
   const totalFunctionalEntries = functionDefinedProteins;

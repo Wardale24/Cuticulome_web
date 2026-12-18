@@ -249,11 +249,11 @@ function makeSqlFilters(filters: DownloadFilters) {
   }
 
   if (filters.functionStatus === "defined") {
-    havingClauses.push("COUNT(e.id) > 0");
+    havingClauses.push("(SELECT COUNT(*) FROM function_defined_entries fe WHERE fe.protein_id = p.id) > 0");
   }
 
   if (filters.functionStatus === "lacking") {
-    havingClauses.push("COUNT(e.id) = 0");
+    havingClauses.push("(SELECT COUNT(*) FROM function_defined_entries fe WHERE fe.protein_id = p.id) = 0");
   }
 
   return {
@@ -373,7 +373,7 @@ export function getFilteredDownloadRecords(filters: DownloadFilters) {
         s.species AS speciesEpithet,
         s.species_code AS speciesCode,
         COALESCE(pf.name, 'Unassigned') AS familyName,
-        COUNT(e.id) AS functionalEntryCount,
+        (SELECT COUNT(*) FROM function_defined_entries fe WHERE fe.protein_id = p.id) AS functionalEntryCount,
         GROUP_CONCAT(NULLIF(TRIM(e.expression_tissue), ''), ' || ') AS expressionTissue,
         GROUP_CONCAT(NULLIF(TRIM(e.expression_timing), ''), ' || ') AS expressionTiming,
         GROUP_CONCAT(NULLIF(TRIM(e.expression_details), ''), ' || ') AS expressionDetails,

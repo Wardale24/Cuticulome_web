@@ -178,7 +178,7 @@ export function getDefinedFunctionProteinsByFamily(limitPerFamily = 4) {
         pf.name AS familyName,
         e.expression_details AS expressionDetails,
         e.function_details AS functionDetails
-      FROM entries e
+      FROM function_defined_entries e
       INNER JOIN proteins p ON e.protein_id = p.id
       LEFT JOIN species s ON p.species_id = s.id
       LEFT JOIN protein_family pf ON p.protein_family_id = pf.id

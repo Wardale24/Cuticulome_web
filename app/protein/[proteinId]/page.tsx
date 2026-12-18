@@ -274,7 +274,7 @@ export default async function ProteinPage({ params }: ProteinPageProps) {
     notFound();
   }
 
-  const { protein, functionalEntries } = proteinPageData;
+  const { protein, functionalEntries, literatureEntries } = proteinPageData;
   const hasProteinSequence = protein.proteinSequence.length > 0;
   const hasCdsSequence = hasProteinCdsData(protein.id);
 
@@ -377,6 +377,30 @@ export default async function ProteinPage({ params }: ProteinPageProps) {
             )}
           </div>
         </section>
+
+
+        {literatureEntries.length > 0 && (
+          <section className="rounded-3xl border border-[#d8cbb7] bg-[#fffdf8] shadow-sm">
+            <div className="border-b border-[#d8cbb7] bg-[#fffaf1] px-6 py-5">
+              <h2 className="text-xl font-semibold text-[#2a2118]">
+                Literature references
+              </h2>
+              <p className="mt-1 text-sm text-[#6a5d4d]">
+                Sources associated with this protein record without a curated
+                functional annotation.
+              </p>
+            </div>
+
+            <div className="space-y-6 p-6">
+              {literatureEntries.map((entry) => (
+                <div key={entry.id} className="space-y-4">
+                  <ReferenceBlock reference={entry.reference} />
+                  <AnnotationField label="Notes" value={entry.notes} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="rounded-3xl border border-[#d8cbb7] bg-[#fffdf8] shadow-sm">
           <div className="border-b border-[#d8cbb7] bg-[#fffaf1] px-6 py-5">

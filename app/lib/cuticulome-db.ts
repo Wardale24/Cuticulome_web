@@ -93,6 +93,7 @@ export type FunctionalEntry = {
 export type ProteinPageData = {
   protein: ProteinRecord;
   functionalEntries: FunctionalEntry[];
+  literatureEntries: FunctionalEntry[];
 };
 
 export type BrowseFilters = {
@@ -468,7 +469,7 @@ function getDefinedFunctionProteinsByFamily() {
         e.biological_process AS biologicalProcess,
         e.function_details AS functionDetails,
         e.notes AS notes
-      FROM entries e
+      FROM function_defined_entries e
       INNER JOIN proteins p ON e.protein_id = p.id
       LEFT JOIN species s ON p.species_id = s.id
       LEFT JOIN protein_family pf ON p.protein_family_id = pf.id
@@ -578,7 +579,7 @@ function getReference(referenceId: number | null) {
   };
 }
 
-function getFunctionalEntries(proteinId: number): FunctionalEntry[] {
+function getProteinEntries(proteinId: number, functionDefined: boolean): FunctionalEntry[] {
   const database = getDatabase();
 
   const rows = database
@@ -599,10 +600,11 @@ function getFunctionalEntries(proteinId: number): FunctionalEntry[] {
         notes
       FROM entries
       WHERE protein_id = ?
+        AND is_function_defined = ?
       ORDER BY id ASC
       `
     )
-    .all(proteinId) as SQLiteEntryRow[];
+    .all(proteinId, functionDefined ? 1 : 0) as SQLiteEntryRow[];
 
   return rows.map((row) => ({
     id: row.id,
@@ -634,7 +636,8 @@ export function getProteinPageData(proteinId: number): ProteinPageData | null {
 
   return {
     protein,
-    functionalEntries: getFunctionalEntries(proteinId),
+    functionalEntries: getProteinEntries(proteinId, true),
+    literatureEntries: getProteinEntries(proteinId, false),
   };
 }
 

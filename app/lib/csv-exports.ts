@@ -231,7 +231,7 @@ export function getProteinMetadataCsv(): CsvDownload {
         pf.name AS protein_family,
         (
           SELECT COUNT(*)
-          FROM entries e
+          FROM function_defined_entries e
           WHERE e.protein_id = p.id
         ) AS functional_entry_count
       FROM proteins p
@@ -362,7 +362,7 @@ export function getFunctionalAnnotationsCsv(): CsvDownload {
         ${referenceSummaryExpression} AS reference_summary,
         ${referenceDoiExpression} AS reference_doi,
         ${referenceUrlExpression} AS reference_url
-      FROM entries e
+      FROM function_defined_entries e
       LEFT JOIN proteins p ON e.protein_id = p.id
       LEFT JOIN species s ON p.species_id = s.id
       LEFT JOIN protein_family pf ON p.protein_family_id = pf.id
